@@ -108,7 +108,17 @@ impl FontConfig {
                     let entry = entry.ok()?;
                     let ty = entry.file_type().ok()?;
 
-                    if ty.is_file() || ty.is_symlink() {
+                    if !(ty.is_file() || ty.is_symlink()) {
+                        return None;
+                    }
+
+                    // Per fonts-conf(5) / FcConfigParseAndLoadDir, directory includes only
+                    // load files whose names start with an ASCII digit (0-9) and end with ".conf".
+                    let name = entry.file_name();
+                    let name_str = name.to_str()?;
+                    if name_str.starts_with(|c: char| c.is_ascii_digit())
+                        && name_str.ends_with(".conf")
+                    {
                         Some(entry.path())
                     } else {
                         None
