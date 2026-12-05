@@ -67,13 +67,21 @@ impl Default for DirPrefix {
 ///
 /// This implementation follows `FcConfigHome` function of freedesktop.org's
 /// Fontconfig library.
+fn non_empty_var(key: &str) -> Result<String, std::env::VarError> {
+    match std::env::var(key) {
+        Ok(v) if !v.is_empty() => Ok(v),
+        Ok(_) => Err(std::env::VarError::NotPresent),
+        Err(e) => Err(e),
+    }
+}
+
 #[allow(unused_mut, clippy::let_and_return)]
 fn config_home() -> Result<String, std::env::VarError> {
-    let mut home = std::env::var("HOME");
+    let mut home = non_empty_var("HOME");
 
     #[cfg(target_os = "windows")]
     {
-        home = home.or_else(|_| std::env::var("USERPROFILE"));
+        home = home.or_else(|_| non_empty_var("USERPROFILE"));
     }
 
     home
@@ -85,6 +93,9 @@ fn config_home() -> Result<String, std::env::VarError> {
 /// This is a simplified version of `FcConfigGetFilename` from the Fontconfig
 /// library.
 fn config_get_file_name(p: &std::path::PathBuf) -> std::path::PathBuf {
+    if let Ok(fc_path) = non_empty_var("FONTCONFIG_PATH") {
+        return std::path::Path::new(&fc_path).join(p);
+    }
     if cfg!(target_os = "windows") {
         // TODO: get config file path properly for Windows
         return p.clone();
@@ -142,9 +153,12 @@ macro_rules! define_calculate_path {
                         None => std::path::Path::new(".").join(expanded_path),
                     },
                     PrefixBehavior::Xdg => {
-                        let xdg_path =
-                            std::env::var($xdg_env).unwrap_or_else(|_| $xdg_fallback.into());
-                        expand_tilde(&xdg_path).join(expanded_path)
+                        let xdg_base = non_empty_var($xdg_env)
+                            .ok()
+                            .map(|v| expand_tilde(&v))
+                            .filter(|p| p.is_absolute())
+                            .unwrap_or_else(|| expand_tilde(&$xdg_fallback.into()));
+                        xdg_base.join(expanded_path)
                     }
                 }
             }
