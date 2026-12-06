@@ -6,7 +6,8 @@
       "accept": [
         "Nesf2"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -16,7 +17,8 @@
       "accept": [
         "Persian_sansserif_default"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -26,7 +28,8 @@
       "accept": [
         "Nazli"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -36,7 +39,8 @@
       "accept": [
         "Lotoos"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -46,7 +50,8 @@
       "accept": [
         "Yaghoot"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -56,7 +61,8 @@
       "accept": [
         "Yaghoot"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -66,7 +72,8 @@
       "accept": [
         "Terafik"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -76,7 +83,8 @@
       "accept": [
         "Ferdosi"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -86,7 +94,8 @@
       "accept": [
         "Fantezi"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -96,7 +105,8 @@
       "accept": [
         "Persian_title"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -106,7 +116,8 @@
       "accept": [
         "Persian_title"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -117,7 +128,8 @@
         "Persian_fantasy",
         "Homa"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -128,7 +140,8 @@
         "Persian_fantasy",
         "Kamran"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -138,7 +151,8 @@
       "accept": [
         "Persian_fantasy"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -148,7 +162,8 @@
       "accept": [
         "Persian_fantasy"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -158,7 +173,8 @@
       "accept": [
         "Persian_square"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -168,7 +184,8 @@
       "accept": [
         "Persian_square"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -179,7 +196,8 @@
         "Persian_square",
         "Farnaz"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -190,7 +208,8 @@
         "Persian_square",
         "Elham"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -200,7 +219,8 @@
       "accept": [
         "Persian_square"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -212,7 +232,8 @@
         "Jadid",
         "Persian_serif"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -226,7 +247,8 @@
         "Tabassom",
         "Persian_square"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -241,7 +263,8 @@
         "Sina",
         "Persian_serif"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -647,7 +670,8 @@
         "Badr",
         "Zar"
       ],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -659,7 +683,8 @@
         "Koodak",
         "Terafik"
       ],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -669,7 +694,8 @@
       "accept": [
         "Terafik"
       ],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -682,7 +708,8 @@
         "Fantezi",
         "Tabassom"
       ],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -693,7 +720,8 @@
         "IranNastaliq",
         "Nafees Nastaleeq"
       ],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {

@@ -9,7 +9,8 @@
       "accept": [],
       "default": [
         "Helvetica"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -19,7 +20,8 @@
       "accept": [],
       "default": [
         "Helvetica"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -29,7 +31,8 @@
       "accept": [],
       "default": [
         "Helvetica"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -39,7 +42,8 @@
       "accept": [],
       "default": [
         "Helvetica Narrow"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -49,7 +53,8 @@
       "accept": [],
       "default": [
         "Helvetica Narrow"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -59,7 +64,8 @@
       "accept": [],
       "default": [
         "Times"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -69,7 +75,8 @@
       "accept": [],
       "default": [
         "Times"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -79,7 +86,8 @@
       "accept": [],
       "default": [
         "Times"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -89,7 +97,8 @@
       "accept": [],
       "default": [
         "Courier"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -99,7 +108,8 @@
       "accept": [],
       "default": [
         "Courier"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -109,7 +119,8 @@
       "accept": [],
       "default": [
         "Courier"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -119,7 +130,8 @@
       "accept": [],
       "default": [
         "Courier"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -129,7 +141,8 @@
       "accept": [],
       "default": [
         "ITC Avant Garde Gothic"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -139,7 +152,8 @@
       "accept": [],
       "default": [
         "ITC Avant Garde Gothic"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -149,7 +163,8 @@
       "accept": [],
       "default": [
         "ITC Avant Garde Gothic"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -159,7 +174,8 @@
       "accept": [],
       "default": [
         "ITC Avant Garde Gothic"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -169,7 +185,8 @@
       "accept": [],
       "default": [
         "ITC Bookman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -179,7 +196,8 @@
       "accept": [],
       "default": [
         "ITC Bookman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -189,7 +207,8 @@
       "accept": [],
       "default": [
         "ITC Bookman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -199,7 +218,8 @@
       "accept": [],
       "default": [
         "ITC Bookman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -209,7 +229,8 @@
       "accept": [],
       "default": [
         "ITC Bookman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -219,7 +240,8 @@
       "accept": [],
       "default": [
         "ITC Bookman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -229,7 +251,8 @@
       "accept": [],
       "default": [
         "ITC Zapf Chancery"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -239,7 +262,8 @@
       "accept": [],
       "default": [
         "ITC Zapf Chancery"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -249,7 +273,8 @@
       "accept": [],
       "default": [
         "ITC Zapf Chancery"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -259,7 +284,8 @@
       "accept": [],
       "default": [
         "ITC Zapf Chancery"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -269,7 +295,8 @@
       "accept": [],
       "default": [
         "ITC Zapf Chancery"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -279,7 +306,8 @@
       "accept": [],
       "default": [
         "Palatino"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -289,7 +317,8 @@
       "accept": [],
       "default": [
         "Palatino"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -299,7 +328,8 @@
       "accept": [],
       "default": [
         "Palatino"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -309,7 +339,8 @@
       "accept": [],
       "default": [
         "Palatino"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -319,7 +350,8 @@
       "accept": [],
       "default": [
         "Palatino"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -329,7 +361,8 @@
       "accept": [],
       "default": [
         "New Century Schoolbook"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -339,7 +372,8 @@
       "accept": [],
       "default": [
         "New Century Schoolbook"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -349,7 +383,8 @@
       "accept": [],
       "default": [
         "New Century Schoolbook"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -359,7 +394,8 @@
       "accept": [],
       "default": [
         "New Century Schoolbook"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -369,7 +405,8 @@
       "accept": [],
       "default": [
         "New Century Schoolbook"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -379,7 +416,8 @@
       "accept": [],
       "default": [
         "Arial"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -389,7 +427,8 @@
       "accept": [],
       "default": [
         "Arial"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -399,7 +438,8 @@
       "accept": [],
       "default": [
         "Arial Narrow"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -409,7 +449,8 @@
       "accept": [],
       "default": [
         "Arial"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -419,7 +460,8 @@
       "accept": [],
       "default": [
         "Arial"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -429,7 +471,8 @@
       "accept": [],
       "default": [
         "Times New Roman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -439,7 +482,8 @@
       "accept": [],
       "default": [
         "Times New Roman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -449,7 +493,8 @@
       "accept": [],
       "default": [
         "Times New Roman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -459,7 +504,8 @@
       "accept": [],
       "default": [
         "Times New Roman"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -469,7 +515,8 @@
       "accept": [],
       "default": [
         "Courier New"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -479,7 +526,8 @@
       "accept": [],
       "default": [
         "Courier New"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -489,7 +537,8 @@
       "accept": [],
       "default": [
         "Courier New"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -499,7 +548,8 @@
       "accept": [],
       "default": [
         "Courier New"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -509,7 +559,8 @@
       "accept": [],
       "default": [
         "Georgia"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -519,7 +570,8 @@
       "accept": [],
       "default": [
         "Cambria"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -529,7 +581,8 @@
       "accept": [],
       "default": [
         "Calibri"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -539,7 +592,8 @@
       "accept": [],
       "default": [
         "Symbol"
-      ]
+      ],
+      "binding": "Same"
     }
   },
   {
@@ -549,7 +603,8 @@
       "accept": [],
       "default": [
         "Arial"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -559,7 +614,8 @@
       "accept": [],
       "default": [
         "Arial Narrow"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -569,7 +625,8 @@
       "accept": [],
       "default": [
         "Times New Roman"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -579,7 +636,8 @@
       "accept": [],
       "default": [
         "Courier New"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -589,7 +647,8 @@
       "accept": [],
       "default": [
         "Helvetica"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -599,7 +658,8 @@
       "accept": [],
       "default": [
         "Helvetica Narrow"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -609,7 +669,8 @@
       "accept": [],
       "default": [
         "Times"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -619,7 +680,8 @@
       "accept": [],
       "default": [
         "Courier"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -629,7 +691,8 @@
       "accept": [
         "TeX Gyre Heros"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -639,7 +702,8 @@
       "accept": [
         "TeX Gyre Heros Cn"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -649,7 +713,8 @@
       "accept": [
         "TeX Gyre Termes"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -659,7 +724,8 @@
       "accept": [
         "TeX Gyre Cursor"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -669,7 +735,8 @@
       "accept": [
         "Courier"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -679,7 +746,8 @@
       "accept": [
         "TeX Gyre Adventor"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -690,7 +758,8 @@
         "Bookman Old Style",
         "TeX Gyre Bonum"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -700,7 +769,8 @@
       "accept": [
         "TeX Gyre Chorus"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -711,7 +781,8 @@
         "Palatino Linotype",
         "TeX Gyre Pagella"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -722,7 +793,8 @@
         "Century Schoolbook",
         "TeX Gyre Schola"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -735,7 +807,8 @@
         "Albany",
         "Albany AMT"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -745,7 +818,8 @@
       "accept": [
         "Liberation Sans Narrow"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -758,7 +832,8 @@
         "Thorndale",
         "Thorndale AMT"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -771,7 +846,8 @@
         "Cumberland",
         "Cumberland AMT"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -781,7 +857,8 @@
       "accept": [
         "Gelasio"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -791,7 +868,8 @@
       "accept": [
         "Caladea"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -801,7 +879,8 @@
       "accept": [
         "Carlito"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -811,7 +890,8 @@
       "accept": [
         "SymbolNeu"
       ],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   }
 ]

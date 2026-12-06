@@ -15,7 +15,8 @@
         "Times"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -35,7 +36,8 @@
         "Tahoma"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -54,7 +56,8 @@
         "Courier"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -67,7 +70,8 @@
         "Bauhaus Std"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -79,7 +83,8 @@
         "Comic Sans MS"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -93,7 +98,8 @@
         "Segoe UI Symbol"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   }
 ]
