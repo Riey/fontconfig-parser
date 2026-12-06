@@ -103,7 +103,7 @@ fn check(input: &Input) -> Result<(), (String, String)> {
     // every divergence of a document with a known difference in it is
     // skipped, so with skipping on, fontconfig need not see it at all (which
     // also keeps fontconfig 2.15 off its use after free on a <test> without
-    // name, K2)
+    // name, K33)
     if known::skipping() && known::find([xml.as_str()]).is_some() {
         let _ = fontconfig_parser::parse_config_parts(&xml);
         return Ok(());

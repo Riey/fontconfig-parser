@@ -52,24 +52,35 @@ remap the dirs compare as sets.
 up), each with the construct that triggers it. With `FUZZ_FC_SKIP_KNOWN`
 set, an input that holds one of them is skipped (before fontconfig sees
 it, where the entry can be told from the files alone), so a run gets past
-them to the differences nobody has seen yet. The list is the parser's
-to-do list: remove an entry when the parser is fixed, and the target checks
-that construct again. Some entries are fontconfig quirks rather than parser
-bugs (K18, `<dir>/</dir>` read as the working directory; K19, a relative
-`XDG_*_HOME` used instead of ignored as the XDG spec says; K25, a trailing
-`..` dropped by fontconfig 2.15); they stay listed so that they do not hide
-anything else. Most entries are decided from the document alone; the few
-that need the environment, the whole tree or the result (K19, K20, K26
-to K30) are decided in `diff_dirs`, and an entry that only one fontconfig
-version shows checks `fc::version()` (K25).
+them to the differences nobody has seen yet. Entries for parser bugs come
+off the list when the bug is fixed, and the target checks that construct
+again; numbers are never reused. What stays is of four kinds:
+
+- the parser cannot hold what fontconfig reads yet: several values in a
+  `<test>` or `<edit>` (K7), `<langset>` from `<string>`s (K6), `<alias
+  binding>` (K13), and documents it rejects where fontconfig only warns
+  (K26);
+- the parser reads it another way on purpose: it honors `prefix=` on
+  `<cachedir>` and `<include>` as it does on `<dir>`, where fontconfig
+  ignores all but `xdg` (K9, K16, K28); it reads a file once however it
+  is named (K20); it follows the XDG spec on empty and relative
+  `XDG_*_HOME` (K19, K29); and it reads on past an error in an included
+  file (K30);
+- fontconfig quirks: `<dir>/</dir>` read as the working directory (K18),
+  a trailing `..` dropped by 2.15 (K25), and what fontconfig's value stack
+  does with elements nested where fonts.dtd has none (K3, K21, K23, K32);
+- fontconfig crashes, kept away from it: on any `<if>` with an even number
+  of operands (K34), and in 2.15 on a `<test>` without name (K33).
+
+Most entries are decided from the document alone; the few that need the
+environment, the whole tree or the result (K19, K20, K26, K28 to K30) are
+decided in `diff_dirs`, and an entry that only some fontconfig versions
+show checks `fc::version()` (K25, K33).
 
 The reference is whatever libfontconfig the machine has. The list was
 built against 2.18.4 and checked against 2.15, which CI installs from
 Ubuntu 24.04 and logs (`fc-cache --version`). A difference that shows
-under one version only is still a difference to look at. fontconfig 2.15
-also has a memory error of its own: substituting with a `<test>` without
-`name` reads freed memory, which AddressSanitizer reports as a crash. With
-skipping on, such documents (K2) never reach fontconfig.
+under one version only is still a difference to look at.
 
 ## Running
 
@@ -95,11 +106,12 @@ cargo +nightly fuzz run diff_dirs -- -detect_leaks=0 -max_total_time=600
 - `fontconfig.dict` is the fonts.dtd vocabulary as XML fragments, for
   `parse_str`. The differential targets build documents out of the same
   vocabulary themselves and do not need it.
-- `FUZZ_FC_VERBOSE=1` lets fontconfig's own warnings through to stderr.
-  By default they are silenced, since nearly every generated document
-  makes fontconfig complain. AddressSanitizer still reports to the real
-  stderr; a crash that leaves no message at all happened inside a
-  fontconfig call, so replay it with `FUZZ_FC_VERBOSE=1`.
+- `FUZZ_FC_VERBOSE=1` lets fontconfig's own warnings through to stderr,
+  and prints each document before fontconfig loads it. By default the
+  warnings are silenced, since nearly every generated document makes
+  fontconfig complain. AddressSanitizer still reports to the real stderr;
+  a crash that leaves no message at all happened inside a fontconfig call,
+  so replay it with `FUZZ_FC_VERBOSE=1` to see the document.
 - A failure prints the document (or the tree of files and the
   environment), the reprint the parser's result was written back as, both
   results, and the libfontconfig version. Replaying an artifact is quicker

@@ -94,6 +94,11 @@ pub fn version() -> i32 {
     unsafe { FcGetVersion() }
 }
 
+fn verbose() -> bool {
+    static VERBOSE: OnceLock<bool> = OnceLock::new();
+    *VERBOSE.get_or_init(|| std::env::var_os("FUZZ_FC_VERBOSE").is_some())
+}
+
 /// Runs `f` with stderr pointed at /dev/null. fontconfig reports every
 /// problem in a config on stderr, which at thousands of runs a second buries
 /// libFuzzer's own output. Set `FUZZ_FC_VERBOSE` to see the messages when
@@ -102,9 +107,8 @@ pub fn version() -> i32 {
 /// memory error inside fontconfig is still reported; a crash that leaves no
 /// message at all happened in here, so replay it with `FUZZ_FC_VERBOSE`.
 fn quiet<R>(f: impl FnOnce() -> R) -> R {
-    static VERBOSE: OnceLock<bool> = OnceLock::new();
     static DEV_NULL: OnceLock<File> = OnceLock::new();
-    if *VERBOSE.get_or_init(|| std::env::var_os("FUZZ_FC_VERBOSE").is_some()) {
+    if verbose() {
         return f();
     }
     let null = DEV_NULL.get_or_init(|| {
@@ -167,6 +171,10 @@ impl Config {
 
     /// `FcConfigParseAndLoadFromMemory`; `None` when fontconfig rejects it.
     pub fn from_memory(xml: &str) -> Option<Config> {
+        // for a crash inside fontconfig, which leaves no report of its own
+        if verbose() {
+            eprintln!("--- fontconfig loads\n{xml}");
+        }
         let xml = CString::new(xml).ok()?;
         let config = Config::new();
         let ok =

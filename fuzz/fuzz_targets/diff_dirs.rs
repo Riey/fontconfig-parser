@@ -242,34 +242,13 @@ fn include_cycle(tree: &[(String, String)]) -> bool {
     })
 }
 
-/// Whether an <include> without ignore_missing names nothing that exists,
-/// looked up the ways include_cycle resolves it.
-fn missing_include(tree: &[(String, String)]) -> bool {
-    let root = path_str(init());
-    tree.iter().any(|(place, xml)| {
-        let Ok(doc) = roxmltree::Document::parse(xml) else {
-            return false;
-        };
-        let dir = Path::new(place).parent().map(path_str).unwrap_or_default();
-        doc.descendants()
-            .filter(|n| n.has_tag_name("include"))
-            .filter(|n| {
-                !matches!(
-                    n.attribute("ignore_missing"),
-                    Some("yes" | "true" | "1" | "on")
-                )
-            })
-            .any(|n| {
-                let target = n.text().unwrap_or("").replacen("~/", "home/", 1);
-                ![
-                    format!("{root}/{target}"),
-                    format!("{root}/{dir}/{target}"),
-                    target,
-                ]
-                .iter()
-                .any(|t| Path::new(t).exists())
-            })
-    })
+/// Whether fontconfig reports an error for a file the main file includes
+/// (a missing <include> without ignore_missing, an <alias> without
+/// <family>, an <int> it cannot read, …), loading it alone.
+fn included_error(tree: &[(String, String)]) -> bool {
+    tree[1..]
+        .iter()
+        .any(|(_, xml)| fc::Config::from_memory(xml).is_none())
 }
 
 fn differ(what: &str, a: &dyn Debug, b: &dyn Debug, tree: &[(String, String)]) -> String {
@@ -302,7 +281,6 @@ fuzz_target!(|input: Input| {
                 rejected.then_some(known::REJECTED_INCLUDE)
             })
             .or_else(|| known::find(tree.iter().map(|(_, xml)| xml.as_str())))
-            .or_else(|| known::find_in_paths(tree.iter().map(|(path, _)| path.as_str())))
             .or_else(|| {
                 let relative = [&input.data_home, &input.cache_home, &input.config_home]
                     .iter()
@@ -311,16 +289,14 @@ fuzz_target!(|input: Input| {
                 if relative && xdg {
                     Some(known::RELATIVE_XDG)
                 } else {
-                    (matches!(input.config_home, Xdg::Empty) && xdg)
-                        .then_some(known::EMPTY_XDG_CONFIG)
+                    let empty = [&input.data_home, &input.config_home]
+                        .iter()
+                        .any(|x| matches!(x, Xdg::Empty));
+                    (empty && xdg).then_some(known::EMPTY_XDG)
                 }
             })
             .or_else(|| include_cycle(&tree).then_some(known::READ_TWICE))
-            .or_else(|| missing_include(&tree).then_some(known::MISSING_INCLUDE))
-            .or_else(|| {
-                let has = |tag: &str| tree.iter().any(|(_, xml)| xml.contains(tag));
-                (has("<remap-dir") && has("<reset-dirs")).then_some(known::RESET_REMAPS)
-            })
+            .or_else(|| included_error(&tree).then_some(known::INCLUDED_ERROR))
             .or_else(|| {
                 let nested = tree[1..]
                     .iter()
@@ -364,10 +340,7 @@ fn check(
     let main = root.join(MAIN);
     // with skipping on, a tree with a known difference in its files is
     // skipped whatever the result: fontconfig need not load it
-    if known::skipping()
-        && (known::find(tree.iter().map(|(_, xml)| xml.as_str())).is_some()
-            || known::find_in_paths(tree.iter().map(|(path, _)| path.as_str())).is_some())
-    {
+    if known::skipping() && known::find(tree.iter().map(|(_, xml)| xml.as_str())).is_some() {
         let _ = FontConfig::default().merge_config(&main);
         return Ok(());
     }
