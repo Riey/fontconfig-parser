@@ -45,6 +45,7 @@ impl FontConfig {
         }
 
         let config = fs::read_to_string(config_path.as_ref())?;
+        let config = crate::normalize_line_breaks(&config);
         let xml_doc = roxmltree::Document::parse_with_options(
             &config,
             roxmltree::ParsingOptions {
@@ -61,19 +62,31 @@ impl FontConfig {
                     self.config.blanks.append(&mut c.blanks);
                 }
                 ConfigPart::Description(_) => {}
-                ConfigPart::Dir(dir) => self.dirs.push(DirData {
-                    path: dir.calculate_path(config_path),
-                    salt: dir.salt,
-                }),
+                ConfigPart::Dir(dir) => {
+                    for path in dir.calculate_paths(config_path) {
+                        self.dirs.push(DirData {
+                            path,
+                            salt: dir.salt.clone(),
+                        });
+                    }
+                }
                 ConfigPart::CacheDir(dir) => self.cache_dirs.push(dir.calculate_path(config_path)),
                 ConfigPart::Match(m) => self.matches.push(m),
-                ConfigPart::ResetDirs => self.dirs.clear(),
+                // fontconfig keeps remaps among its font dirs, so they go too
+                ConfigPart::ResetDirs => {
+                    self.dirs.clear();
+                    self.remap_dirs.clear();
+                }
                 ConfigPart::SelectFont(s) => self.select_fonts.push(s),
-                ConfigPart::RemapDir(remap) => self.remap_dirs.push(RemapDirData {
-                    path: remap.calculate_path(config_path),
-                    salt: remap.salt,
-                    as_path: remap.as_path,
-                }),
+                ConfigPart::RemapDir(remap) => {
+                    for path in remap.calculate_paths(config_path) {
+                        self.remap_dirs.push(RemapDirData {
+                            path,
+                            salt: remap.salt.clone(),
+                            as_path: remap.as_path.clone(),
+                        });
+                    }
+                }
                 ConfigPart::Include(dir) => {
                     let include_path = dir.calculate_path(config_path);
 
@@ -106,14 +119,11 @@ impl FontConfig {
             let mut config_paths: Vec<_> = dir
                 .filter_map(|entry| {
                     let entry = entry.ok()?;
-                    let ty = entry.file_type().ok()?;
-
-                    if !(ty.is_file() || ty.is_symlink()) {
-                        return None;
-                    }
 
                     // Per fonts-conf(5) / FcConfigParseAndLoadDir, directory includes only
                     // load files whose names start with an ASCII digit (0-9) and end with ".conf".
+                    // fontconfig does not look at what kind of entry it is: a directory named
+                    // like that is loaded as a directory include in turn.
                     let name = entry.file_name();
                     let name_str = name.to_str()?;
                     if name_str.starts_with(|c: char| c.is_ascii_digit())
@@ -132,7 +142,7 @@ impl FontConfig {
             config_paths.sort();
 
             for config_path in config_paths {
-                match self.merge_config(&config_path) {
+                match self.include(&config_path) {
                     Ok(_) => {}
                     #[allow(unused_variables)]
                     Err(err) => {
