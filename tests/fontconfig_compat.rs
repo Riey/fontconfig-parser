@@ -139,6 +139,25 @@ fn alias_reads_like_fontconfig() {
     );
 }
 
+/// K13
+#[test]
+fn alias_binding_is_kept() {
+    match one(
+        "<alias binding=\"same\"><family>a</family><prefer><family>b</family></prefer></alias>",
+    ) {
+        ConfigPart::Alias(a) => assert_eq!(a.binding, EditBinding::Same),
+        part => panic!("{:?}", part),
+    }
+    match one("<alias><family>a</family></alias>") {
+        ConfigPart::Alias(a) => assert_eq!(a.binding, EditBinding::Weak),
+        part => panic!("{:?}", part),
+    }
+    assert_eq!(
+        parts("<alias binding=\"bogus\"><family>a</family></alias>"),
+        vec![]
+    );
+}
+
 /// K1, and the empty directories fontconfig ignores
 #[test]
 fn ignored_directories() {

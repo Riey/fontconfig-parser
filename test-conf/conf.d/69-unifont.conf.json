@@ -8,7 +8,8 @@
         "Code2001"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -22,7 +23,8 @@
         "Code2001"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -32,7 +34,8 @@
         "FreeMono"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   }
 ]

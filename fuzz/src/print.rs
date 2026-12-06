@@ -38,6 +38,14 @@ fn prefix(out: &mut String, prefix: DirPrefix) {
     }
 }
 
+fn binding(binding: EditBinding) -> &'static str {
+    match binding {
+        EditBinding::Strong => "strong",
+        EditBinding::Weak => "weak",
+        EditBinding::Same => "same",
+    }
+}
+
 fn part(out: &mut String, part: &ConfigPart) {
     match part {
         ConfigPart::Description(s) => text(out, "description", s),
@@ -153,15 +161,7 @@ fn part(out: &mut String, part: &ConfigPart) {
                         EditMode::DeleteAll => "delete_all",
                     },
                 );
-                attribute(
-                    out,
-                    "binding",
-                    match edit.binding {
-                        EditBinding::Strong => "strong",
-                        EditBinding::Weak => "weak",
-                        EditBinding::Same => "same",
-                    },
-                );
+                attribute(out, "binding", binding(edit.binding));
                 out.push('>');
                 expr(out, e);
                 out.push_str("</edit>");
@@ -181,7 +181,9 @@ fn part(out: &mut String, part: &ConfigPart) {
             out.push_str("</config>");
         }
         ConfigPart::Alias(a) => {
-            out.push_str("<alias>");
+            out.push_str("<alias");
+            attribute(out, "binding", binding(a.binding));
+            out.push('>');
             text(out, "family", &a.alias);
             for (tag, families) in [
                 ("prefer", &a.prefer),

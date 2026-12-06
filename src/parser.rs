@@ -19,12 +19,28 @@ pub fn parse_config<'a>(
         .filter_map(|c| parse_config_part(c).transpose()))
 }
 
+/// Reads an attribute that must hold a value fontconfig knows into
+/// `$lvalue`, returning `Ok(None)` (the element is ignored, as fontconfig
+/// does) for any other value.
+macro_rules! known_attr {
+    ($node:expr, $attr:expr, $lvalue:expr) => {
+        match attr($node, $attr) {
+            Some(Ok(value)) => $lvalue = value,
+            Some(Err(_)) => return Ok(None),
+            None => {}
+        }
+    };
+}
+
 fn parse_config_part(child: Node) -> Result<Option<ConfigPart>> {
     let part = match child.tag_name().name() {
         "description" => ConfigPart::Description(text(child).into()),
         "alias" => {
             let mut alias = Alias::default();
             let mut has_family = false;
+
+            // fontconfig drops an alias with a binding it does not know
+            known_attr!(child, "binding", alias.binding);
 
             for child in child.children() {
                 let families = child
@@ -214,19 +230,6 @@ fn parse_config_part(child: Node) -> Result<Option<ConfigPart>> {
     };
 
     Ok(Some(part))
-}
-
-/// Reads an attribute that must hold a value fontconfig knows into
-/// `$lvalue`, returning `Ok(None)` (the element is ignored, as fontconfig
-/// does) for any other value.
-macro_rules! known_attr {
-    ($node:expr, $attr:expr, $lvalue:expr) => {
-        match attr($node, $attr) {
-            Some(Ok(value)) => $lvalue = value,
-            Some(Err(_)) => return Ok(None),
-            None => {}
-        }
-    };
 }
 
 /// A `<test>`, or `None` where fontconfig ignores it (FcParseTest): without

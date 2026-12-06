@@ -57,9 +57,8 @@ off the list when the bug is fixed, and the target checks that construct
 again; numbers are never reused. What stays is of four kinds:
 
 - the parser cannot hold what fontconfig reads yet: several values in a
-  `<test>` or `<edit>` (K7), `<langset>` from `<string>`s (K6), `<alias
-  binding>` (K13), and documents it rejects where fontconfig only warns
-  (K26);
+  `<test>` or `<edit>` (K7), `<langset>` from `<string>`s (K6), and
+  documents it rejects where fontconfig only warns (K26);
 - the parser reads it another way on purpose: it honors `prefix=` on
   `<cachedir>` and `<include>` as it does on `<dir>`, where fontconfig
   ignores all but `xdg` (K9, K16, K28); it reads a file once however it

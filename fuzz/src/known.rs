@@ -53,10 +53,6 @@ pub const KNOWN: &[Known] = &[
         hit: |n| n.has_tag_name("cachedir") && n.attribute("prefix") == Some("relative"),
     },
     Known {
-        name: "K13: fontconfig honors <alias binding=…>, the parser drops the attribute",
-        hit: |n| n.has_tag_name("alias") && n.attribute("binding").is_some(),
-    },
-    Known {
         name: "K16: fontconfig ignores prefix=\"cwd\" on <include> and searches FONTCONFIG_PATH, the parser reads the path against the working directory, as it does for <dir>",
         hit: |n| n.has_tag_name("include") && n.attribute("prefix") == Some("cwd"),
     },

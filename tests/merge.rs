@@ -33,6 +33,7 @@ fn merge_full() {
         prefer: vec!["FreeSerif".into(), "Code2000".into(), "Code2001".into(),],
         accept: vec![],
         default: vec![],
+        binding: EditBinding::Weak,
     }));
 }
 
