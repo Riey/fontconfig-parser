@@ -102,6 +102,11 @@ fn ceil_is_read() {
         edit_value("<ceil><double>1.5</double></ceil>"),
         Expression::Unary(UnaryOp::Cecil, Box::new(Expression::from(1.5))),
     );
+    // not an element fontconfig knows
+    assert!(parse_config_parts(
+        "<fontconfig><match><edit name=\"size\"><cecil><double>1.5</double></cecil></edit></match></fontconfig>"
+    )
+    .is_err());
 }
 
 #[test]

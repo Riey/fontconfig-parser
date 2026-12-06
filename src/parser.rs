@@ -479,6 +479,11 @@ fn parse_expr(node: Node) -> Result<Expression> {
 
             Ok(Value::Property(target, kind).into())
         }
+        // UnaryOp reads cecil as well as ceil, fontconfig only knows ceil
+        "cecil" => Err(Error::InvalidFormat(format!(
+            "Unknown expression: {:?}",
+            node.tag_name(),
+        ))),
         name => {
             if let Ok(list_op) = name.parse() {
                 Ok(Expression::List(
