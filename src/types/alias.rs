@@ -1,3 +1,5 @@
+use crate::EditBinding;
+
 /// Alias elements provide a shorthand notation for the set of common match operations needed to substitute one font family for another. They contain a <family> element followed by optional <prefer>, <accept> and <default> elements. Fonts matching the <family> element are edited to prepend the list of <prefer>ed families before the matching <family>, append the <accept>able families after the matching <family> and append the <default> families to the end of the family list.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
@@ -11,4 +13,8 @@ pub struct Alias {
     pub accept: Vec<String>,
     /// `<default>`
     pub default: Vec<String>,
+    /// `binding`: how the families the alias adds bind, as for an
+    /// [`Edit`](crate::Edit); weak unless the alias says otherwise
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub binding: EditBinding,
 }

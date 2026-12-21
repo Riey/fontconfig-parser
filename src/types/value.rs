@@ -44,6 +44,14 @@ parse_enum! {
     (Floor, "floor"),
     (Round, "round"),
     (Trunc, "trunc"),
+    // fonts.dtd and fontconfig spell it ceil
+    |s| match s {
+        "ceil" => Ok(UnaryOp::Cecil),
+        _ => Err(crate::Error::ParseEnumError(
+            core::any::type_name::<UnaryOp>(),
+            s.into(),
+        )),
+    },
 }
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]

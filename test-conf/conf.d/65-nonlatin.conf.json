@@ -68,7 +68,8 @@
         "LKLUG"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -146,7 +147,8 @@
         "LKLUG"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -201,7 +203,8 @@
         "LKLUG"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   },
   {
@@ -234,7 +237,8 @@
         "Microsoft JhengHei UI"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Weak"
     }
   }
 ]

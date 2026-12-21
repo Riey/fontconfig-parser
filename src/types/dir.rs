@@ -1,3 +1,5 @@
+use std::path::{Path, PathBuf};
+
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Dir {
@@ -92,25 +94,125 @@ fn config_home() -> Result<String, std::env::VarError> {
 ///
 /// This is a simplified version of `FcConfigGetFilename` from the Fontconfig
 /// library.
-fn config_get_file_name(p: &std::path::PathBuf) -> std::path::PathBuf {
+fn config_get_file_name(p: &Path) -> PathBuf {
     if let Ok(fc_path) = non_empty_var("FONTCONFIG_PATH") {
-        return std::path::Path::new(&fc_path).join(p);
+        return Path::new(&fc_path).join(p);
     }
     if cfg!(target_os = "windows") {
         // TODO: get config file path properly for Windows
-        return p.clone();
+        p.into()
     } else {
-        std::path::Path::new("/etc/fonts").join(p)
+        Path::new("/etc/fonts").join(p)
     }
 }
 
-fn expand_tilde(path: &String) -> std::path::PathBuf {
-    let parsed_path = std::path::Path::new(path);
-    if let Ok(stripped_path) = parsed_path.strip_prefix("~") {
-        let home = config_home().unwrap_or("/".to_string());
-        std::path::Path::new(&home).join(stripped_path)
+/// `~` the way fontconfig expands it in a font or cache directory
+/// (`FcStrCopyFilename`): `$HOME` followed by the rest as it is, so `~fonts`
+/// is `$HOME` + `fonts`.
+fn expand_tilde(path: &str) -> PathBuf {
+    match path.strip_prefix('~') {
+        Some(rest) => {
+            let home = config_home().unwrap_or_else(|_| "/".to_string());
+            PathBuf::from(format!("{}{}", home, rest))
+        }
+        None => path.into(),
+    }
+}
+
+/// `~` the way fontconfig expands it in an `<include>`
+/// (`FcConfigGetFilename`): `$HOME`, a `/` unless the rest starts with one,
+/// and the rest.
+fn expand_tilde_include(path: &str) -> PathBuf {
+    match path.strip_prefix('~') {
+        Some(rest) => {
+            let home = config_home().unwrap_or_else(|_| "/".to_string());
+            if rest.starts_with('/') || home.ends_with('/') {
+                PathBuf::from(format!("{}{}", home, rest))
+            } else {
+                PathBuf::from(format!("{}/{}", home, rest))
+            }
+        }
+        None => path.into(),
+    }
+}
+
+/// `base`, a `/` and `path` (`FcStrBuildFilename`). fontconfig puts a prefix
+/// directory before any path this way, even an absolute one or one starting
+/// with `~`.
+fn under(base: &Path, path: &str) -> PathBuf {
+    let mut joined = base.as_os_str().to_owned();
+    joined.push("/");
+    joined.push(path);
+    joined.into()
+}
+
+/// The base directory an `xdg` prefix puts paths under: `$env` when it is
+/// set to an absolute path, `fallback` otherwise. The XDG Base Directory
+/// spec has an empty or relative value ignored.
+fn xdg_home(env: &str, fallback: &str) -> PathBuf {
+    non_empty_var(env)
+        .ok()
+        .map(|v| expand_tilde(&v))
+        .filter(|p| p.is_absolute())
+        .unwrap_or_else(|| expand_tilde(fallback))
+}
+
+/// `$XDG_DATA_DIRS`, or `/usr/local/share:/usr/share` when it is unset or
+/// empty (`FcConfigXdgDataDirs`). Relative entries are ignored, as the XDG
+/// Base Directory spec has them.
+fn xdg_data_dirs() -> Vec<PathBuf> {
+    match non_empty_var("XDG_DATA_DIRS") {
+        Ok(dirs) => dirs
+            .split(':')
+            .filter(|d| !d.is_empty())
+            .map(|d| match d.trim_end_matches('/') {
+                "" => PathBuf::from("/"),
+                d => expand_tilde(d),
+            })
+            .filter(|d| d.is_absolute())
+            .collect(),
+        Err(_) => vec!["/usr/local/share".into(), "/usr/share".into()],
+    }
+}
+
+/// The directory a config file is in, for `prefix="relative"`.
+fn config_dir(config_file_path: &Path, realpath: bool) -> PathBuf {
+    let real = if realpath {
+        std::fs::canonicalize(config_file_path).ok()
     } else {
-        parsed_path.into()
+        None
+    };
+    match real.as_deref().unwrap_or(config_file_path).parent() {
+        Some(parent) => parent.into(),
+        None => ".".into(),
+    }
+}
+
+/// A path without a prefix directory: `~` expanded, and a relative one
+/// against the working directory.
+fn plain(expanded: PathBuf) -> PathBuf {
+    if expanded.is_absolute() {
+        expanded
+    } else {
+        Path::new(".").join(expanded)
+    }
+}
+
+/// The paths fontconfig adds for a `<dir>` or `<remap-dir>`
+/// (`_get_real_paths_from_prefix`), first the one under `xdg_home`.
+fn font_dir_paths(
+    path: &str,
+    prefix: PrefixBehavior,
+    xdg_home: PathBuf,
+    config_file_path: &Path,
+) -> Vec<PathBuf> {
+    match prefix {
+        PrefixBehavior::Xdg => std::iter::once(under(&xdg_home, path))
+            .chain(xdg_data_dirs().iter().map(|d| under(d, path)))
+            .collect(),
+        PrefixBehavior::Relative => vec![under(&config_dir(config_file_path, true), path)],
+        PrefixBehavior::Config => vec![config_get_file_name(&expand_tilde(path))],
+        PrefixBehavior::Cwd => vec![plain(expand_tilde(path))],
     }
 }
 
@@ -132,35 +234,40 @@ macro_rules! define_calculate_path {
                 }
             }
 
+            fn xdg_home() -> PathBuf {
+                xdg_home(Self::XDG_ENV, Self::XDG_FALLBACK_PATH)
+            }
+        }
+    };
+}
+
+macro_rules! define_font_dir_paths {
+    ($ty:ident) => {
+        impl $ty {
             /// Calculate actual path
-            pub fn calculate_path<P: AsRef<std::path::Path> + ?Sized>(
+            ///
+            /// With `prefix="xdg"` this is the path under `XDG_ENV`;
+            /// fontconfig also adds it under each directory of
+            /// `$XDG_DATA_DIRS`, which [`calculate_paths`](Self::calculate_paths)
+            /// returns too.
+            pub fn calculate_path<P: AsRef<Path> + ?Sized>(&self, config_file_path: &P) -> PathBuf {
+                self.calculate_paths(config_file_path).swap_remove(0)
+            }
+
+            /// Every path fontconfig adds for this element, in its order: with
+            /// `prefix="xdg"` the path under `XDG_ENV` and then under each
+            /// directory of `$XDG_DATA_DIRS`, otherwise just
+            /// [`calculate_path`](Self::calculate_path).
+            pub fn calculate_paths<P: AsRef<Path> + ?Sized>(
                 &self,
                 config_file_path: &P,
-            ) -> std::path::PathBuf {
-                let expanded_path = expand_tilde(&self.path);
-
-                if expanded_path.is_absolute() {
-                    return expanded_path;
-                }
-
-                let prefix = Self::get_prefix_behavior(self.prefix);
-
-                match prefix {
-                    PrefixBehavior::Config => config_get_file_name(&expanded_path),
-                    PrefixBehavior::Cwd => std::path::Path::new(".").join(expanded_path),
-                    PrefixBehavior::Relative => match config_file_path.as_ref().parent() {
-                        Some(parent) => parent.join(expanded_path),
-                        None => std::path::Path::new(".").join(expanded_path),
-                    },
-                    PrefixBehavior::Xdg => {
-                        let xdg_base = non_empty_var($xdg_env)
-                            .ok()
-                            .map(|v| expand_tilde(&v))
-                            .filter(|p| p.is_absolute())
-                            .unwrap_or_else(|| expand_tilde(&$xdg_fallback.into()));
-                        xdg_base.join(expanded_path)
-                    }
-                }
+            ) -> Vec<PathBuf> {
+                font_dir_paths(
+                    &self.path,
+                    Self::get_prefix_behavior(self.prefix),
+                    Self::xdg_home(),
+                    config_file_path.as_ref(),
+                )
             }
         }
     };
@@ -176,7 +283,60 @@ define_calculate_path!(
 );
 define_calculate_path!(
     RemapDir,
-    "XDG_CONFIG_HOME",
-    "~/.config",
+    "XDG_DATA_HOME",
+    "~/.local/share",
     PrefixBehavior::Cwd
 );
+
+define_font_dir_paths!(Dir);
+define_font_dir_paths!(RemapDir);
+
+impl CacheDir {
+    /// Calculate actual path
+    ///
+    /// fontconfig knows only the `xdg` prefix here and reads any other path
+    /// against the working directory; `prefix="relative"` is read against
+    /// the directory of `config_file_path`, as for the other elements.
+    pub fn calculate_path<P: AsRef<Path> + ?Sized>(&self, config_file_path: &P) -> PathBuf {
+        match Self::get_prefix_behavior(self.prefix) {
+            PrefixBehavior::Xdg => under(&Self::xdg_home(), &self.path),
+            PrefixBehavior::Relative => {
+                let expanded = expand_tilde(&self.path);
+                if expanded.is_absolute() {
+                    expanded
+                } else {
+                    config_dir(config_file_path.as_ref(), false).join(expanded)
+                }
+            }
+            PrefixBehavior::Config | PrefixBehavior::Cwd => plain(expand_tilde(&self.path)),
+        }
+    }
+}
+
+impl Include {
+    /// Calculate actual path
+    ///
+    /// fontconfig knows only the `xdg` prefix here and looks any other
+    /// relative path up in `$FONTCONFIG_PATH`; `prefix="cwd"` and
+    /// `prefix="relative"` are read against the working directory and the
+    /// directory of `config_file_path`, as for the other elements.
+    pub fn calculate_path<P: AsRef<Path> + ?Sized>(&self, config_file_path: &P) -> PathBuf {
+        let prefix = Self::get_prefix_behavior(self.prefix);
+
+        if let PrefixBehavior::Xdg = prefix {
+            return under(&Self::xdg_home(), &self.path);
+        }
+
+        let expanded = expand_tilde_include(&self.path);
+
+        if expanded.is_absolute() {
+            return expanded;
+        }
+
+        match prefix {
+            PrefixBehavior::Config => config_get_file_name(&expanded),
+            PrefixBehavior::Relative => config_dir(config_file_path.as_ref(), false).join(expanded),
+            PrefixBehavior::Cwd | PrefixBehavior::Xdg => Path::new(".").join(expanded),
+        }
+    }
+}

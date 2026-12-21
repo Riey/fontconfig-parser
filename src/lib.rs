@@ -28,14 +28,27 @@ pub use crate::types::*;
 ///
 /// Otherwise, you may want [`FontConfig::merge_config`]
 pub fn parse_config_parts(s: &str) -> Result<Vec<ConfigPart>> {
-    crate::parser::parse_config(&roxmltree::Document::parse_with_options(
-        s,
+    let s = normalize_line_breaks(s);
+    let doc = roxmltree::Document::parse_with_options(
+        &s,
         roxmltree::ParsingOptions {
             allow_dtd: true,
             ..Default::default()
         },
-    )?)?
-    .collect()
+    )?;
+    let parts = crate::parser::parse_config(&doc)?.collect();
+    parts
+}
+
+/// XML reads every line break as a line feed, before it parses anything
+/// (XML 1.0, 2.11). roxmltree misses a carriage return right before a
+/// reference (`a\r&amp;` reads as `a\r&`), so this is done first.
+pub(crate) fn normalize_line_breaks(s: &str) -> std::borrow::Cow<'_, str> {
+    if s.contains('\r') {
+        s.replace("\r\n", "\n").replace('\r', "\n").into()
+    } else {
+        s.into()
+    }
 }
 
 #[cfg(test)]

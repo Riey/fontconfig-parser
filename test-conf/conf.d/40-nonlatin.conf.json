@@ -9,7 +9,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -19,7 +20,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -29,7 +31,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -39,7 +42,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -49,7 +53,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -59,7 +64,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -69,7 +75,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -79,7 +86,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -89,7 +97,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -99,7 +108,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -109,7 +119,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -119,7 +130,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -129,7 +141,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -139,7 +152,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -149,7 +163,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -159,7 +174,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -169,7 +185,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -179,7 +196,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -189,7 +207,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -199,7 +218,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -209,7 +229,8 @@
       "accept": [],
       "default": [
         "serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -219,7 +240,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -229,7 +251,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -239,7 +262,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -249,7 +273,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -259,7 +284,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -269,7 +295,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -279,7 +306,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -289,7 +317,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -299,7 +328,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -309,7 +339,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -319,7 +350,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -329,7 +361,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -339,7 +372,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -349,7 +383,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -359,7 +394,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -369,7 +405,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -379,7 +416,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -389,7 +427,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -399,7 +438,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -409,7 +449,8 @@
       "accept": [],
       "default": [
         "sans-serif"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -419,7 +460,8 @@
       "accept": [],
       "default": [
         "monospace"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -429,7 +471,8 @@
       "accept": [],
       "default": [
         "monospace"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -439,7 +482,8 @@
       "accept": [],
       "default": [
         "monospace"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -449,7 +493,8 @@
       "accept": [],
       "default": [
         "monospace"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -459,7 +504,8 @@
       "accept": [],
       "default": [
         "fantasy"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -469,7 +515,8 @@
       "accept": [],
       "default": [
         "fantasy"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -479,7 +526,8 @@
       "accept": [],
       "default": [
         "fantasy"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -489,7 +537,8 @@
       "accept": [],
       "default": [
         "fantasy"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -499,7 +548,8 @@
       "accept": [],
       "default": [
         "cursive"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -509,7 +559,8 @@
       "accept": [],
       "default": [
         "cursive"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -519,7 +570,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -529,7 +581,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -539,7 +592,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -549,7 +603,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -559,7 +614,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -569,7 +625,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -579,7 +636,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -589,7 +647,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -599,7 +658,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -609,7 +669,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -619,7 +680,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -629,7 +691,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -639,7 +702,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -649,7 +713,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -659,7 +724,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -669,7 +735,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -679,7 +746,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -689,7 +757,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -699,7 +768,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -709,7 +779,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -719,7 +790,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -729,7 +801,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -739,7 +812,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   },
   {
@@ -749,7 +823,8 @@
       "accept": [],
       "default": [
         "system-ui"
-      ]
+      ],
+      "binding": "Weak"
     }
   }
 ]

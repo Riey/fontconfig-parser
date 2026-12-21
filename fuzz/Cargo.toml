@@ -1,0 +1,47 @@
+[package]
+name = "fontconfig-parser-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+arbitrary = { version = "1", features = ["derive"] }
+fontconfig-parser = { path = ".." }
+# the same XML parser the library uses, to spot known differences in an input
+roxmltree = "0.21"
+
+[build-dependencies]
+pkg-config = "0.3"
+
+# cargo-fuzz needs nightly, so this crate builds on its own rather than with
+# the library.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "parse_str"
+path = "fuzz_targets/parse_str.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "diff_rules"
+path = "fuzz_targets/diff_rules.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "diff_dirs"
+path = "fuzz_targets/diff_dirs.rs"
+test = false
+doc = false
+bench = false
+
+[profile.release]
+debug = 1

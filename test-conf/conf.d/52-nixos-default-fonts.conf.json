@@ -6,7 +6,8 @@
         "DejaVu Sans"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -16,7 +17,8 @@
         "DejaVu Serif"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -26,7 +28,8 @@
         "DejaVu Sans Mono"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   },
   {
@@ -36,7 +39,8 @@
         "Noto Color Emoji"
       ],
       "accept": [],
-      "default": []
+      "default": [],
+      "binding": "Same"
     }
   }
 ]
